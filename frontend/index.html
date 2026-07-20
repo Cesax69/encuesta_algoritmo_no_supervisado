@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- SEO -->
+  <title>Cuestionario de Perfil Laboral — Proyecto ML</title>
+  <meta
+    name="description"
+    content="Cuestionario de 16 preguntas con escala Likert para análisis no supervisado de perfiles laborales. Confidencial y anónimo."
+  />
+  <meta name="robots" content="noindex, nofollow" />
+
+  <!-- Tipografía -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Estilos y Librerías -->
+  <link rel="stylesheet" href="/assets/style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+  <!-- ══════════════════════════════════════════════
+       BARRA DE PROGRESO STICKY
+  ═══════════════════════════════════════════════ -->
+  <header class="progress-header" id="progress-header" role="complementary" aria-label="Progreso del cuestionario">
+    <div class="progress-meta">
+      <span class="progress-label">Progreso</span>
+      <div class="progress-right">
+        <span id="progress-count" aria-live="polite">0 de 16 respondidas</span>
+        <span id="progress-pct" aria-live="polite">0%</span>
+      </div>
+    </div>
+    <div
+      class="progress-track"
+      role="progressbar"
+      aria-valuemin="0"
+      aria-valuemax="100"
+      aria-valuenow="0"
+      aria-label="Progreso del formulario"
+    >
+      <div class="progress-fill" id="progress-fill"></div>
+    </div>
+  </header>
+
+  <!-- ══════════════════════════════════════════════
+       SECCIÓN DEL CUESTIONARIO
+  ═══════════════════════════════════════════════ -->
+  <main id="survey-section">
+
+    <!-- Hero -->
+    <section class="hero" aria-labelledby="survey-title">
+      <div class="hero-badge">
+        <span class="hero-badge-dot"></span>
+        Proyecto de Investigación
+      </div>
+
+      <h1 id="survey-title">Cuestionario de&nbsp;Perfil Laboral</h1>
+
+      <p>
+        Tus respuestas son completamente anónimas y serán utilizadas
+        exclusivamente para un proyecto de investigación.
+        No hay respuestas correctas ni incorrectas.
+      </p>
+
+      <div class="hero-stats" aria-label="Datos del cuestionario">
+        <div class="hero-stat">
+          <span class="hero-stat-number">16</span>
+          <span class="hero-stat-label">Preguntas</span>
+        </div>
+        <div class="hero-stat">
+          <span class="hero-stat-number">~5′</span>
+          <span class="hero-stat-label">Estimado</span>
+        </div>
+        <div class="hero-stat">
+          <span class="hero-stat-number">100%</span>
+          <span class="hero-stat-label">Anónimo</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Preguntas (generadas por app.js) -->
+    <div class="container">
+      <div id="questions-container" role="form" aria-label="Cuestionario de perfil laboral"></div>
+
+      <!-- Botón de envío -->
+      <div class="submit-section">
+        <button
+          id="submit-btn"
+          class="submit-btn"
+          type="button"
+          aria-label="Enviar respuestas del cuestionario"
+        >
+          <span aria-hidden="true">📤</span>
+          Enviar respuestas
+        </button>
+        <p class="submit-note">
+          Al enviar confirmas que has respondido todas las preguntas.
+          Tus datos serán tratados de forma confidencial.
+        </p>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- ══════════════════════════════════════════════
+       PANTALLA DE ÉXITO
+  ═══════════════════════════════════════════════ -->
+  <div
+    id="success-screen"
+    class="success-screen"
+    role="region"
+    aria-live="assertive"
+    aria-label="Resultados del perfil"
+  >
+    <div class="success-header">
+      <div class="success-circle" aria-hidden="true">✨</div>
+      <h2 class="success-title">Perfil Calculado</h2>
+      <p class="success-subtitle">Hemos analizado tus respuestas con éxito.</p>
+    </div>
+
+    <div class="results-card">
+      <h3 id="profile-title" class="profile-title">Calculando...</h3>
+      
+      <div class="chart-container">
+        <canvas id="radarChart"></canvas>
+      </div>
+
+      <p id="profile-description" class="profile-description"></p>
+      
+      <div class="profile-plus">
+        <strong>💡 El Plus:</strong> <span id="profile-plus-text"></span>
+      </div>
+    </div>
+    
+    <button id="restart-btn" class="restart-btn" type="button" aria-label="Volver a empezar">
+      ↻ Volver al inicio
+    </button>
+  </div>
+
+  <!-- ══════════════════════════════════════════════
+       TOAST DE NOTIFICACIÓN
+  ═══════════════════════════════════════════════ -->
+  <div
+    id="toast"
+    class="toast"
+    role="alert"
+    aria-live="assertive"
+    aria-atomic="true"
+  >
+    <span id="toast-icon" class="toast-icon" aria-hidden="true">⚠️</span>
+    <span id="toast-message" class="toast-message"></span>
+  </div>
+
+  <!-- Lógica del cuestionario -->
+  <script src="/assets/app.js"></script>
+</body>
+</html>
